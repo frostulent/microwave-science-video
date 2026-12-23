@@ -1,71 +1,73 @@
-# Microwave Science Video
+**[简体中文](README.md)** | [English](README.en.md)
 
-**How a microwave actually heats food** — a 61.7-second, vertical 3D cutaway science short made for YouTube Shorts and TikTok.
+# 微波炉科普视频
 
-> **Status: revision in progress.** This repository contains the complete first rendered version and its production assets. A visual refinement pass is currently underway: removing the distracting “dancing spiral” treatment, replacing it with restrained water-molecule motion and heat glow, and improving overall detail/native-resolution rendering. The included MP4 is therefore the v1 render, not necessarily the final publish version.
+**微波炉到底怎么加热食物** —— 一条 61.7 秒的竖屏 3D 剖面科普短视频，为 YouTube Shorts 和 TikTok 而做。
 
-![Hook keyframe](frames/kf-01-hook.png)
+> **状态：返工中。** 本仓库是第一版成片及全部制作素材。正在做视觉精修：删掉出戏的「跳舞的螺旋」，微波改用波前涟漪进腔 + 反射叠加成驻波亮带，微观段用电场箭头翻转带水分子摆头，加热结果用热成像渐变（外橙内蓝），并提升精细度、原生分辨率渲染。所以仓库里的 MP4 是 v1，不一定是最终发布版。
 
-## Final v1 render
+![钩子关键帧](frames/kf-01-hook.png)
 
-- [`output/microwave-how-it-heats.mp4`](output/microwave-how-it-heats.mp4)
-- 1080 × 1920 (9:16)
-- 61.67 seconds
-- 30 fps, H.264 video + AAC audio
-- English narration: Emma voice (`audio/narration-en-emma.mp3`)
-- Burned-in English subtitles synchronized to the narration
+## v1 成片
 
-The v1 frame sequence was captured at 0.75× WebGL scale and composited behind native-resolution subtitles, so it is slightly softer than a fully native render. The revision aims to render natively at 1080 × 1920.
+- [`output/microwave-how-it-heats-web.mp4`](output/microwave-how-it-heats-web.mp4)（仓库内为 14.1 MB 压缩版；原版 26.8 MB 超 GitHub 网页上传 25 MB 上限，未入库）
+- 1080 × 1920（9:16 竖屏）
+- 61.67 秒
+- 30 fps，H.264 视频 + AAC 音频
+- 英文旁白：Emma 女声（`audio/narration-en-emma.mp3`）
+- 烧录英文字幕，与旁白逐字同步
 
-## Five-step production workflow
+v1 的帧序列以 0.75× WebGL 倍率捕获、再合成到原生分辨率字幕之后，所以画面略软于原生渲染。返工版目标是原生 1080 × 1920 渲染。
 
-1. **Topic and mechanism** — choose a familiar object with a hidden internal process; here, a microwave oven. The hook is: “Your microwave doesn't heat food inside out.”
-2. **Principle breakdown and narration** — split the physics into a continuous causal chain, then write a short five-stage English script. See [`plan/script-en.md`](plan/script-en.md); the earlier Chinese draft and planning notes are also in [`plan/`](plan/).
-3. **Voiceover** — generate and compare narration candidates. Emma was selected for the English version. Candidates and the Chinese subtitle timing file are in [`audio/`](audio/).
-4. **Reference frames** — lock the visual language with five 9:16 reference images: hook, cutaway tour, wave path, heating mechanism, and warning/recap. Preview versions of all five are in [`refs/preview/`](refs/preview/); currently available full-size Blender renders are in [`refs/`](refs/).
-5. **Code-generated animation** — rebuild the mechanism as a deterministic Three.js timeline, capture frames with Playwright, check keyframes, and mux narration with FFmpeg. Source is in [`project/video/`](project/video/), QC keyframes are in [`frames/`](frames/).
+## 五步制作流程
 
-Each step was reviewed before moving to the next: script → voice → reference images → final video.
+每一步先验收、再进下一步：脚本 → 配音 → 参考图 → 成片。
 
-## Repository structure
+1. **选题与机制** —— 选一个熟悉但内部过程看不见的物件，这里是微波炉。钩子：「微波炉不是从里往外热的。」
+2. **原理拆解与旁白** —— 把物理拆成一条连续因果链，再写五阶段英文短脚本。见 [`plan/script-en.md`](plan/script-en.md)（英中对照）；中文初稿与策划笔记也在 [`plan/`](plan/)。
+3. **配音** —— 生成并对比多个旁白候选，英文版选定 Emma。候选与中文字幕时间轴在 [`audio/`](audio/)。
+4. **参考图** —— 用五张 9:16 参考图锁定视觉语言：钩子、剖面导览、微波路径、加热机制、警告收束。五张预览版在 [`refs/preview/`](refs/preview/)；已有的全尺寸 Blender 渲染在 [`refs/`](refs/)。
+5. **代码生成动画** —— 把机制重建成确定性 Three.js 时间轴，用 Playwright 逐帧捕获，查关键帧，再用 FFmpeg 合成旁白。源码在 [`project/video/`](project/video/)，质检关键帧在 [`frames/`](frames/)。
+
+## 仓库结构
 
 ```text
 .
-├── plan/                    # Chinese/English scripts, planning brief, reference spec
-├── audio/                   # Selected narration, voice candidates, subtitle timing
+├── plan/                    # 中英文脚本、策划 brief、参考图规格
+├── audio/                   # 选定旁白、配音候选、字幕时间轴
 ├── refs/
-│   ├── preview/             # All five approved preview reference frames
-│   └── ref-*.png            # Available full-size Blender reference renders
-├── frames/                  # 11 timeline QC keyframes + verification stills
+│   ├── preview/             # 五张已批准的预览参考图
+│   └── ref-*.png            # 已有的全尺寸 Blender 参考渲染
+├── frames/                  # 11 张时间轴质检关键帧 + 验证图
 ├── project/
-│   ├── build_refs.py        # Procedural Blender reference-frame builder/renderer
-│   ├── microwave_refs.blend # Blender scene for the reference frames
+│   ├── build_refs.py        # Blender 程序化参考图构建/渲染
+│   ├── microwave_refs.blend # 参考图 Blender 场景
 │   └── video/
-│       ├── index.html       # 1080×1920 viewport, subtitles, Three.js import map
-│       ├── render.py        # Playwright deterministic frame capture
-│       ├── package.json     # Three.js dependency
-│       └── src/             # Scene, timeline, shaders, textures, bootstrap
+│       ├── index.html       # 1080×1920 视口、字幕、Three.js import map
+│       ├── render.py        # Playwright 确定性逐帧捕获
+│       ├── package.json     # Three.js 依赖
+│       └── src/             # 场景、时间轴、着色器、纹理、入口
 └── output/
-    └── microwave-how-it-heats.mp4
+    └── microwave-how-it-heats-web.mp4   # v1 成片压缩版
 ```
 
-Generated intermediates are intentionally not committed:
+以下生成中间物故意不入库：
 
-- `frames_seq/` — roughly 1,850 captured JPEG frames
-- `project/video/node_modules/` — installed from `package.json`
-- `project/microwave_refs.blend1` — Blender backup duplicate
+- `frames_seq/` —— 约 1,850 张捕获的 JPEG 帧
+- `project/video/node_modules/` —— 由 `package.json` 安装
+- `project/microwave_refs.blend1` —— Blender 备份副本
 
-## Render locally
+## 本地渲染
 
-### Dependencies
+### 依赖
 
-- Node.js and npm
+- Node.js 和 npm
 - Python 3
-- Playwright for Python plus its Chromium browser
+- Playwright（Python 版）及其 Chromium 浏览器
 - FFmpeg
-- Blender 4.2.9 LTS only if rebuilding the reference frames
+- Blender 4.2.9 LTS（仅重建参考图时需要）
 
-Install the web and capture dependencies:
+安装网页与捕获依赖：
 
 ```bash
 cd project/video
@@ -75,30 +77,30 @@ python -m playwright install chromium
 cd ../..
 ```
 
-### Preview in a browser
+### 浏览器预览
 
-Serve the video project over HTTP so ES modules and the import map load correctly:
+用 HTTP 服务视频项目，ES 模块和 import map 才能正确加载：
 
 ```bash
 cd project/video
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000/` in a desktop browser. The page exposes `window.renderAt(tSeconds)` for deterministic seeking.
+然后桌面浏览器打开 `http://localhost:8000/`。页面暴露 `window.renderAt(tSeconds)` 做确定性定位。
 
-### Capture QC keyframes
+### 捕获质检关键帧
 
-From the repository root:
+在仓库根目录执行：
 
 ```bash
 python project/video/render.py --mode keyframes --scale 1 --aa 1
 ```
 
-This writes the 11 QC stills to `frames/`.
+11 张质检图写到 `frames/`。
 
-### Capture the full frame sequence
+### 捕获全帧序列
 
-Native-resolution capture:
+原生分辨率捕获：
 
 ```bash
 python project/video/render.py \
@@ -112,11 +114,11 @@ python project/video/render.py \
   --skip-existing
 ```
 
-Frames are written to `frames_seq/frame_00000.jpg`, `frame_00001.jpg`, and so on.
+帧写到 `frames_seq/frame_00000.jpg`、`frame_00001.jpg` 依次类推。
 
-The committed capture script deliberately launches Chromium with SwiftShader for deterministic CPU rendering. That is portable but slow. On a local machine with a discrete GPU, browser preview will generally be much faster; if you adapt the capture launcher to use the GPU, re-check keyframes and subtitle timing before trusting the full sequence.
+入库的捕获脚本故意用 SwiftShader 启动 Chromium 做确定性 CPU 渲染：可移植但慢。本地有独显时浏览器预览通常快得多；若改捕获启动器用 GPU，全量序列前先复查关键帧和字幕时序。
 
-For a faster draft matching the v1 approach:
+更快的草稿版（v1 的做法）：
 
 ```bash
 python project/video/render.py \
@@ -130,9 +132,9 @@ python project/video/render.py \
   --skip-existing
 ```
 
-### Mux video and narration with FFmpeg
+### FFmpeg 合成视频与旁白
 
-From the repository root:
+在仓库根目录执行：
 
 ```bash
 ffmpeg \
@@ -150,49 +152,53 @@ ffmpeg \
   output/microwave-how-it-heats.mp4
 ```
 
-### Rebuild Blender reference frames
+### 重建 Blender 参考图
 
-Preview renders:
+预览渲染：
 
 ```bash
 blender -b --python project/build_refs.py -- --mode preview
 ```
 
-Full-size renders:
+全尺寸渲染：
 
 ```bash
 blender -b --python project/build_refs.py -- --mode final
 ```
 
-Render selected shots only, for example shots 1 and 4:
+只渲选定镜头，例如第 1 和第 4 张：
 
 ```bash
 blender -b --python project/build_refs.py -- --mode preview --shots 1,4
 ```
 
-## Science guardrails
+## 科学红线
 
-- 2.45 GHz is **not** presented as water's resonant frequency.
-- The turntable does **not** eliminate standing waves; it moves food through strong and weak zones.
-- Microwaves penetrate only a few centimetres into typical food; the centre warms mainly by conduction.
-- Metal reflects microwaves, and sparking/arcing is shown at sharp points such as fork tines.
-- The magnetron and waveguide remain on the right side of the cutaway.
-- English narration grammar and subtitle wording were checked for use as English-learning material as well as a science short.
+- 2.45 GHz **不**宣称是水的共振频率。
+- 转盘**不**消除驻波；它带食物穿过强区和弱区。
+- 微波在典型食物里只穿透几厘米；中心主要靠热传导升温。
+- 金属反射微波，打火/拉弧只出现在叉齿这类尖端。
+- 磁控管和波导始终在剖面右侧。
+- 英文旁白语法和字幕措辞已逐句核对，这条视频同时当英语学习材料用。
 
-## Suggested publishing copy
+## 建议发布文案
 
-**YouTube Shorts**
+**YouTube Shorts**（标题）
 
 ```text
 Your microwave doesn't heat food inside out #shorts #science #howitworks
 ```
 
-**TikTok**
+中文对照：你的微波炉不是从里往外加热食物的。
+
+**TikTok**（文案）
 
 ```text
 Your microwave doesn't heat inside out 👀 It makes water molecules dance. #science #howitworks #microwave #learnontiktok
 ```
 
-## License
+中文对照：你的微波炉不是从里往外热的 👀 它是让水分子跳舞。
 
-No license has been selected yet.
+## 许可证
+
+尚未选定许可证。
