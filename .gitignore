@@ -1,0 +1,13 @@
+# Generated frame sequences (about 1,850 images for the full render)
+frames_seq/
+
+# Installed JavaScript dependencies
+project/video/node_modules/
+
+# Blender backup files
+*.blend1
+
+# Local/editor noise
+.DS_Store
+__pycache__/
+*.pyc
